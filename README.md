@@ -1,6 +1,6 @@
-# Heatfan WiFi Controller voor Home Assistant 🇳🇱 / 🇬🇧
+# Heatfan WiFi Controller voor Home Assistant 🇳🇱 /EN
 
-[![hacs_badge](https://shields.io)](https://github.com)
+[![hacs_badge](https://img.shields.io/badge/HACS-Custom-41BDF5.svg)](https://github.com/hacs/integration)
 
 *(English version below)*
 
@@ -22,9 +22,9 @@ Een onofficiële Home Assistant-integratie om **Heatfan WiFi Controllers** uit t
   - Keuzemenu voor de bedrijfsmodus (`Uit (0)` en `Modus 1` t/m `Modus 6 (Boost)`).
 
 ### Installatie via HACS / Marktplaats
-1. Open **HACS** (of de **Marktplaats**) in Home Assistant.
+1. Open **Marktplaats** (of **HACS** voor oudere versies) in Home Assistant.
 2. Klik rechtsboven op de **drie puntjes (⋮)** en kies **Aangepaste repositories** (*Custom repositories*).
-3. Plak de URL `https://github.com` en kies als categorie **Integratie** (*Integration*).
+3. Plak de URL `https://github.com/Wadreg/heatfan-ha` en kies als categorie **Integratie** (*Integration*).
 4. Klik op **Installeren / Downloaden** en herstart Home Assistant.
 5. Ga naar **Instellingen** > **Apparaten & diensten** > **Integratie toevoegen**, zoek naar **Heatfan WiFi Controller** en log in met het e-mailadres en wachtwoord van je Heatfan-app.
 
@@ -49,9 +49,9 @@ An unofficial Home Assistant custom integration to monitor and control **Heatfan
   - Operating Mode selector (`Off (0)` and `Mode 1` through `Mode 6 (Boost)`).
 
 ### Installation via HACS / Marketplace
-1. Open **HACS** (or **Marketplace**) in Home Assistant.
+1. Open **Marketplace** (or **HACS** in older versions) in Home Assistant.
 2. Click the three dots in the top right corner and select **Custom repositories**.
-3. Add the URL `https://github.com` and select category **Integration**.
+3. Add the URL `https://github.com/Wadreg/heatfan-ha` and select category **Integration**.
 4. Click **Install / Download** and restart Home Assistant.
 5. Go to **Settings** > **Devices & Services** > **Add Integration**, search for **Heatfan WiFi Controller**, and log in with your Heatfan app email and password.
 
