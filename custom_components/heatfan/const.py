@@ -3,7 +3,7 @@
 DOMAIN = "heatfan"
 API_KEY = "AIzaSyAviJOJdriDmOKJQtumhky632Cj8-9tyuc"
 AUTH_URL = f"https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key={API_KEY}"
-REFRESH_URL = f"https://securetoken.googleapis.com/v1/accounts:signInWithPassword?key={API_KEY}"
+REFRESH_URL = f"https://securetoken.googleapis.com/v1/token?key={API_KEY}"
 DB_URL = "https://heatfan-database-default-rtdb.europe-west1.firebasedatabase.app"
 
 MODE_OPTIONS = {
