@@ -1,4 +1,5 @@
-# Heatfan WiFi Controller voor Home Assistant 🇳🇱 /EN
+# Heatfan WiFi Controller voor Home Assistant (NL / EN)
+
 
 [![hacs_badge](https://img.shields.io/badge/HACS-Custom-41BDF5.svg)](https://github.com/hacs/integration)
 
