@@ -1,0 +1,10 @@
+{
+  "domain": "heatfan",
+  "name": "Heatfan WiFi Controller (Unofficial)",
+  "codeowners": ["@Wadreg"],
+  "config_flow": true,
+  "documentation": "https://github.com/Wadreg/heatfan-ha",
+  "iot_class": "cloud_polling",
+  "issue_tracker": "https://github.com/Wadreg/heatfan-ha/issues",
+  "version": "1.0.0"
+}
