@@ -9,7 +9,7 @@
       },
       "reauth_confirm": {
         "title": "Re-authenticate Heatfan",
-        "description": "The password for {email} is no longer valid. Please enter your new password.",
+        "description": "The password for {email} is not valid. Please enter your new password.",
         "data": {
           "password": "Password"
         }
