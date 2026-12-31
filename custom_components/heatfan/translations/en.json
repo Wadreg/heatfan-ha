@@ -2,10 +2,15 @@
   "config": {
     "step": {
       "user": {
-        "title": "Connect to Heatfan",
-        "description": "Enter your Heatfan account credentials.",
         "data": {
           "email": "Email",
+          "password": "Password"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Re-authenticate Heatfan",
+        "description": "The password for {email} is no longer valid. Please enter your new password.",
+        "data": {
           "password": "Password"
         }
       }
@@ -15,7 +20,8 @@
       "invalid_auth": "Invalid authentication"
     },
     "abort": {
-      "already_configured": "Account is already configured"
+      "already_configured": "Account is already configured",
+      "reauth_successful": "Re-authentication was successful"
     }
   }
 }
