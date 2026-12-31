@@ -2,20 +2,27 @@
   "config": {
     "step": {
       "user": {
-        "title": "Verbinden met Heatfan",
-        "description": "Voer de gegevens van je Heatfan-account in.",
         "data": {
           "email": "E-mailadres",
+          "password": "Wachtwoord"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Opnieuw inloggen bij Heatfan",
+        "description": "Het wachtwoord voor {email} is niet geldig. Voer je nieuwe wachtwoord in.",
+        "data": {
           "password": "Wachtwoord"
         }
       }
     },
     "error": {
-      "cannot_connect": "Kan geen verbinding maken",
+      "cannot_connect": "Verbinding mislukt",
       "invalid_auth": "Ongeldige inloggegevens"
     },
     "abort": {
-      "already_configured": "Account is al geconfigureerd"
+      "already_configured": "Account is al geconfigureerd",
+      "reauth_successful": "Opnieuw inloggen is gelukt"
     }
   }
 }
+
