@@ -5,10 +5,11 @@ import logging
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.const import CONF_EMAIL, CONF_PASSWORD, Platform
 from homeassistant.core import HomeAssistant
+from homeassistant.exceptions import ConfigEntryAuthFailed
 from homeassistant.helpers.aiohttp_client import async_get_clientsession
 from homeassistant.helpers.update_coordinator import DataUpdateCoordinator, UpdateFailed
 
-from .api import HeatfanApi, HeatfanApiError
+from .api import HeatfanApi, HeatfanApiError, HeatfanAuthError
 from .const import DOMAIN
 
 _LOGGER = logging.getLogger(__name__)
@@ -38,6 +39,8 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
                             "user": dev_data.get("user", {}),
                         }
             return devices
+        except HeatfanAuthError as err:
+            raise ConfigEntryAuthFailed(f"Invalid credentials for Heatfan: {err}") from err
         except HeatfanApiError as err:
             raise UpdateFailed(f"Error communicating with Heatfan API: {err}") from err
 
