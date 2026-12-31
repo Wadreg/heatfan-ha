@@ -3,9 +3,21 @@ import time
 import aiohttp
 from .const import AUTH_URL, REFRESH_URL, DB_URL
 
+# Firebase foutcodes die duiden op ongeldige inloggegevens / geblokkeerd account
+AUTH_ERROR_CODES = {
+    "EMAIL_NOT_FOUND",
+    "INVALID_PASSWORD",
+    "INVALID_LOGIN_CREDENTIALS",
+    "USER_DISABLED",
+}
+
 
 class HeatfanApiError(Exception):
     """Exception raised for Heatfan API errors."""
+
+
+class HeatfanAuthError(HeatfanApiError):
+    """Exception raised for Heatfan authentication errors."""
 
 
 class HeatfanApi:
@@ -30,7 +42,11 @@ class HeatfanApi:
         async with self._session.post(AUTH_URL, json=payload) as resp:
             data = await resp.json()
             if resp.status != 200 or "idToken" not in data:
-                raise HeatfanApiError(f"Inloggen mislukt: {data.get('error', {}).get('message', 'Onbekend')}")
+                error_msg = data.get("error", {}).get("message", "Onbekend")
+                # Controleer of Firebase de inloggegevens weigert
+                if any(code in error_msg for code in AUTH_ERROR_CODES):
+                    raise HeatfanAuthError(f"Authenticatie geweigerd: {error_msg}")
+                raise HeatfanApiError(f"Inloggen mislukt: {error_msg}")
             self._id_token = data["idToken"]
             self._refresh_token = data["refreshToken"]
             self._uid = data["localId"]
@@ -57,6 +73,8 @@ class HeatfanApi:
         token = await self._ensure_token()
         url = f"{DB_URL}/heatfan-controller-dc/live-data/{self._uid}/room.json?auth={token}"
         async with self._session.get(url) as resp:
+            if resp.status == 401:
+                raise HeatfanAuthError("Token ongeldig of verlopen (HTTP 401)")
             if resp.status != 200:
                 raise HeatfanApiError(f"Fout bij ophalen data: HTTP {resp.status}")
             data = await resp.json()
@@ -67,5 +85,8 @@ class HeatfanApi:
         token = await self._ensure_token()
         url = f"{DB_URL}/heatfan-controller-dc/live-data/{self._uid}/room/{room}/{device_id}/user/mode.json?auth={token}"
         async with self._session.put(url, json=mode) as resp:
+            if resp.status == 401:
+                raise HeatfanAuthError("Token ongeldig of verlopen (HTTP 401)")
             if resp.status != 200:
                 raise HeatfanApiError(f"Fout bij instellen modus: HTTP {resp.status}")
+
